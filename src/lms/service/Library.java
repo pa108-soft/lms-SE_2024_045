@@ -73,4 +73,8 @@ public class Library {
     public boolean hasItem(String id) {
         return items.stream().anyMatch(item -> item.getId().equals(id));
     }
+
+    public List<LibraryItem> getItems() {
+        return items;
+    }
 }
