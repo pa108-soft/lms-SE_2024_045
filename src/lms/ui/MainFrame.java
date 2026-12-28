@@ -5,6 +5,7 @@ import lms.model.Book;
 import lms.model.DVD;
 import lms.model.LibraryItem;
 import lms.model.Magazine;
+import lms.service.LibraryController;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -24,6 +25,7 @@ import java.awt.GridLayout;
 
 public class MainFrame extends JFrame {
     private final Library library;
+    private LibraryController controller;
     private final DefaultTableModel tableModel;
     private final JTable table;
     private final JLabel statusLabel;
@@ -34,8 +36,10 @@ public class MainFrame extends JFrame {
     private final JTextField detailField = new JTextField();
     private final JButton addButton = new JButton("Add Item");
 
-    public MainFrame(Library library) {
-        this.library = library;
+
+    public MainFrame(LibraryController controller) {
+        this.controller = controller;
+        this.library = null;
 
         setTitle("Library Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -99,7 +103,7 @@ public class MainFrame extends JFrame {
 
     public void refreshTable() {
         tableModel.setRowCount(0);
-        for (LibraryItem item : library.getItems()) {
+        for (LibraryItem item : controller.getItems())  {
             String type;
             String detail;
 
