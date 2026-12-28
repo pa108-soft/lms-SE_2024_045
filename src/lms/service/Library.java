@@ -14,6 +14,9 @@ import java.util.List;
 public class Library {
     private final List<LibraryItem> items;
     private final List<Member> members;
+    public List<Member> getMembers() {
+        return members;
+    }
 
     public Library() {
         this.items = new ArrayList<>();
