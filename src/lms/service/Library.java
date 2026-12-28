@@ -62,11 +62,15 @@ public class Library {
     }
 
     public void printMembersByActivity() {
-        System.out.println("--- Members ranked by activity ---");
+
         List<Member> sortedMembers = new ArrayList<>(members);
         Collections.sort(sortedMembers);
         for (Member m : sortedMembers) {
-            System.out.println(m.getName() + " (" + m.getBorrowedCount() + " borrowed)");
+
         }
+    }
+
+    public boolean hasItem(String id) {
+        return items.stream().anyMatch(item -> item.getId().equals(id));
     }
 }
