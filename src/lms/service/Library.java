@@ -14,6 +14,9 @@ import java.util.List;
 public class Library {
     private final List<LibraryItem> items;
     private final List<Member> members;
+    public List<Member> getMembers() {
+        return members;
+    }
 
     public Library() {
         this.items = new ArrayList<>();
@@ -62,11 +65,19 @@ public class Library {
     }
 
     public void printMembersByActivity() {
-        System.out.println("--- Members ranked by activity ---");
+
         List<Member> sortedMembers = new ArrayList<>(members);
         Collections.sort(sortedMembers);
         for (Member m : sortedMembers) {
-            System.out.println(m.getName() + " (" + m.getBorrowedCount() + " borrowed)");
+
         }
+    }
+
+    public boolean hasItem(String id) {
+        return items.stream().anyMatch(item -> item.getId().equals(id));
+    }
+
+    public List<LibraryItem> getItems() {
+        return items;
     }
 }

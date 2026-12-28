@@ -40,7 +40,6 @@ public abstract class LibraryItem implements Loanable {
         isBorrowed = true;
         borrower = member;
         member.incrementBorrowedCount();
-        System.out.println(title + " loaned to " + member.getName());
     }
 
     @Override
@@ -53,7 +52,6 @@ public abstract class LibraryItem implements Loanable {
             borrower.decrementBorrowedCount();
             borrower = null;
         }
-        System.out.println(title + " returned.");
     }
 
     public abstract double calculateLateFee(int daysLate);
